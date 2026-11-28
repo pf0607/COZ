@@ -14,6 +14,8 @@ def register(name):
 def make(dataset_spec, args=None):
     if args is not None:
         dataset_args = copy.deepcopy(dataset_spec['args'])
+        if dataset_args is None:
+            dataset_args = dict()
         dataset_args.update(args)
     else:
         dataset_args = dataset_spec['args']

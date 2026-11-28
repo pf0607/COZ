@@ -388,8 +388,9 @@ class RealImageFolderRandom(Dataset):
 @register('paired-real-image-folders-random')
 class PairedRealImageFoldersRandom(Dataset):
 
-    def __init__(self, root_path_1, **kwargs):
+    def __init__(self, root_path_1, w_lr=48, **kwargs):
         self.dataset_1 = RealImageFolderRandom(root_path_1, **kwargs)
+        self.w_lr = w_lr
 
 
     def __len__(self):
@@ -411,7 +412,7 @@ class PairedRealImageFoldersRandom(Dataset):
         
         s = hr_width/lr_width
 
-        w_lr = 48
+        w_lr = self.w_lr
         x0 = random.randint(0, lr_width - w_lr)
         y0 = random.randint(0, lr_height - w_lr)
         try:
