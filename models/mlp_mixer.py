@@ -30,7 +30,7 @@ class MixerBlock_noLnorm_sr64(nn.Module):
         self.token_mix = nn.Sequential(
             # nn.LayerNorm(dim),
             # Rearrange('b n d -> b d n'),
-            FeedForward_sr64(num_patch+16, num_patch, dropout),
+            FeedForward_sr64(num_patch * 2, num_patch, dropout),
             Rearrange('b d n -> b n d')
         )
 
